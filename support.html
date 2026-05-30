@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Journey & Journal</title>
+<meta name="description" content="Get help with Journey & Journal. Contact us at support@chmays.app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1E180E; --amber: #C8904E; --teal: #3B7F8E;
+    --paper: #F6F1E8; --warm: #EDE5D5; --muted: #8A7A68;
+    --border: #DDD4C4; --white: #FDFAF4; --green: #3A8C5C;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; line-height: 1.65; }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper); border-bottom: 1px solid var(--border);
+    padding: 0 clamp(20px,5vw,80px); height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: .88rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--amber); }
+
+  .page-header {
+    padding: 72px clamp(20px,8vw,120px) 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-header .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .page-header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,5vw,3rem); color: var(--ink); margin-bottom: 14px; }
+  .page-header p { font-size: 1.05rem; color: var(--muted); max-width: 540px; font-weight: 300; }
+
+  .content { max-width: 760px; margin: 0 auto; padding: 60px clamp(20px,5vw,40px); }
+
+  .contact-card {
+    background: var(--white); border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 36px; margin-bottom: 48px; display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+  }
+  .contact-card .icon { font-size: 2.4rem; flex-shrink: 0; }
+  .contact-card h2 { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 8px; }
+  .contact-card p { font-size: .95rem; color: var(--muted); margin-bottom: 16px; }
+  .contact-card a.btn {
+    display: inline-block;
+    background: var(--amber); color: #fff;
+    font-weight: 600; font-size: .95rem;
+    padding: 12px 28px; border-radius: 50px;
+    text-decoration: none; transition: background .2s;
+  }
+  .contact-card a.btn:hover { background: #b57a3a; }
+
+  .faq-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--ink); margin-bottom: 32px;
+  }
+  .faq { border-top: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .faq-item summary {
+    font-weight: 600; font-size: 1rem; cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+    color: var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; font-size: 1.4rem; color: var(--amber); transition: transform .2s; }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p { font-size: .95rem; color: var(--muted); margin-top: 12px; font-weight: 300; }
+
+  .response-time {
+    background: var(--warm); border-radius: 12px; padding: 20px 24px;
+    margin-top: 40px; font-size: .9rem; color: var(--muted);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .response-time .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 36px clamp(20px,5vw,80px);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    background: var(--warm);
+  }
+  footer p { font-size: .85rem; color: var(--muted); }
+  footer nav { display: flex; gap: 24px; }
+  footer a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--amber); }
+  @media (max-width: 600px) { footer { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Journey &amp; Journal</a>
+  <div class="nav-links">
+    <a href="support.html" class="active">Support</a>
+    <a href="terms.html">Privacy &amp; Terms</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Help &amp; Support</div>
+  <h1>We're here to help</h1>
+  <p>Have a question about Journey &amp; Journal? Send us an email and we'll get back to you quickly.</p>
+</div>
+
+<div class="content">
+
+  <div class="contact-card">
+    <div class="icon">✉️</div>
+    <div>
+      <h2>Email support</h2>
+      <p>For any questions, bug reports, or feedback about Journey &amp; Journal, reach us directly by email. We read every message.</p>
+      <a href="mailto:support@chmays.app" class="btn">support@chmays.app</a>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+
+      <details class="faq-item">
+        <summary>How do I change my book title?</summary>
+        <p>On the Book tab, tap the pencil icon on the brown book cover (top-right corner of the cover image). This opens the book editor where you can set your title, subtitle, and authors.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does voice transcription work?</summary>
+        <p>Journey &amp; Journal uses Apple's on-device Speech Recognition to transcribe your voice in real time. Everything is processed locally on your iPhone — nothing is sent to external servers. It requires the Microphone and Speech Recognition permissions, which you can manage in iPhone Settings → Journey &amp; Journal.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I capture photos and videos on a walk?</summary>
+        <p>Go to the Route tab and tap "Trip moments." This opens the camera screen where you can take photos or record short videos. Your captures are saved privately to the app and kept small to save storage space.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I export or share my book?</summary>
+        <p>On the Book tab, scroll down and tap "Export as PDF" to generate a PDF of your full book. You can also tap "Reserve my hardcover" to build the PDF and open it in an email to send to yourself.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Where is my data stored? Is it backed up?</summary>
+        <p>All your journal entries, chapters, photos, and route data are stored locally on your iPhone in the app's private storage. No data is stored on external servers. To back up your data, ensure your iPhone's iCloud Backup is turned on (Settings → Your Name → iCloud → iCloud Backup).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I delete a voice recording or photo?</summary>
+        <p>In the Trip moments grid, long-press any photo or video thumbnail and tap "Delete." For saved voice transcriptions on the Capture tab, a similar long-press option is available.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>The app is crashing or not working correctly.</summary>
+        <p>Please email us at <a href="mailto:support@chmays.app" style="color:var(--teal);font-weight:600;">support@chmays.app</a> with a description of the issue and your iPhone model and iOS version. Screenshots are always helpful. We'll investigate and respond as quickly as possible.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I reset the app or start a new trip?</summary>
+        <p>On the Book tab, scroll down and look for "My past trips." From there you can archive your current trip and start fresh. Your previous trip is preserved so you can still view it.</p>
+      </details>
+
+    </div>
+  </div>
+
+  <div class="response-time">
+    <div class="dot"></div>
+    <span>We typically respond within 1–2 business days. For urgent issues please include your iOS version and device model in your email.</span>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 chmays. All rights reserved.</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="terms.html">Privacy &amp; Terms</a>
+    <a href="mailto:support@chmays.app">support@chmays.app</a>
+  </nav>
+</footer>
+
+</body>
+</html>

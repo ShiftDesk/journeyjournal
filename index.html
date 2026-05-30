@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey & Journal — Your travel story, written as you walk</title>
+<meta name="description" content="Journey & Journal is a travel journaling app for iPhone. Capture your walks, record your voice, photograph your moments, and build a hardcover book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:      #1E180E;
+    --amber:    #C8904E;
+    --teal:     #3B7F8E;
+    --paper:    #F6F1E8;
+    --warm:     #EDE5D5;
+    --muted:    #8A7A68;
+    --border:   #DDD4C4;
+    --white:    #FDFAF4;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(20px, 5vw, 80px);
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.05rem; letter-spacing: 0.01em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: grid; place-items: center;
+    padding: 80px clamp(20px, 8vw, 120px) 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 75% 30%, rgba(200,144,78,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(59,127,142,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 680px; text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 100px;
+    padding: 5px 16px; margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--amber); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--muted); max-width: 500px; margin: 0 auto 40px;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--amber); color: #fff;
+    font-family: 'Crimson Pro', serif; font-size: 1rem; font-weight: 600;
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .hero-cta:hover { background: #b57a3a; transform: translateY(-1px); }
+  .hero-cta svg { width: 18px; height: 18px; fill: #fff; }
+  .hero-secondary {
+    display: inline-block; margin-left: 16px;
+    font-size: 0.88rem; color: var(--teal); text-decoration: none;
+    letter-spacing: 0.04em; font-weight: 600;
+    border-bottom: 1px solid var(--teal); padding-bottom: 1px;
+    transition: opacity .2s;
+  }
+  .hero-secondary:hover { opacity: .7; }
+
+  /* FEATURES */
+  .features {
+    padding: 80px clamp(20px, 8vw, 120px);
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 16px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px; margin-top: 48px;
+  }
+  .feature {
+    padding: 28px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: box-shadow .2s;
+  }
+  .feature:hover { box-shadow: 0 6px 24px rgba(30,24,14,.08); }
+  .feature-icon {
+    font-size: 2rem; margin-bottom: 14px; display: block;
+  }
+  .feature h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem; margin-bottom: 8px; color: var(--ink);
+  }
+  .feature p { font-size: 0.95rem; color: var(--muted); font-weight: 300; }
+
+  /* PRIVACY HIGHLIGHT */
+  .privacy-strip {
+    padding: 60px clamp(20px, 8vw, 120px);
+    display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+  }
+  .privacy-strip .icon { font-size: 2.4rem; flex-shrink: 0; }
+  .privacy-strip-text {}
+  .privacy-strip-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--ink); margin-bottom: 8px;
+  }
+  .privacy-strip-text p { font-size: 0.95rem; color: var(--muted); max-width: 540px; }
+  .privacy-strip-text a {
+    color: var(--teal); font-weight: 600; text-decoration: none;
+    border-bottom: 1px solid var(--teal);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px clamp(20px, 5vw, 80px);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    background: var(--warm);
+  }
+  footer p { font-size: 0.85rem; color: var(--muted); }
+  footer nav { display: flex; gap: 24px; }
+  footer a {
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  footer a:hover { color: var(--amber); }
+
+  @media (max-width: 600px) {
+    .nav-links { gap: 16px; }
+    .hero-cta, .hero-secondary { display: block; margin: 12px auto 0; text-align: center; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Journey &amp; Journal</a>
+  <div class="nav-links">
+    <a href="support.html">Support</a>
+    <a href="terms.html">Privacy &amp; Terms</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">For iPhone</span>
+    <h1 class="hero-title">Your travel story,<br><em>written as you walk</em></h1>
+    <p class="hero-sub">Journey &amp; Journal captures your walks, your voice, your photos — and builds a beautiful keepsake book from every trip.</p>
+    <a href="#" class="hero-cta">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+    <a href="support.html" class="hero-secondary">Get support →</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-label">What it does</div>
+  <h2 style="font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,4vw,2.4rem); max-width:520px; color:var(--ink);">Everything a travel journal should be — and nothing it shouldn't.</h2>
+  <div class="features-grid">
+    <div class="feature">
+      <span class="feature-icon">🗺️</span>
+      <h3>Route &amp; walks</h3>
+      <p>Records your GPS route as you walk, with live position on an Apple Maps view. Every walk is saved to your trip.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎙️</span>
+      <h3>Voice capture</h3>
+      <p>Tap the mic and speak. Your words are transcribed on-device, instantly, no typing needed. Perfect for capturing moments mid-walk.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">📷</span>
+      <h3>Photos &amp; video</h3>
+      <p>Capture photos and short videos from within the app. Everything is saved small and kept private on your device.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">📖</span>
+      <h3>Your keepsake book</h3>
+      <p>Adds chapters, notes, and memories that build into a full book. Preview it, export as PDF, or order a real printed hardcover.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">👨‍👩‍👧</span>
+      <h3>Family sharing</h3>
+      <p>Share your live location and moments with travel companions in real time — privately, without social media.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🔒</span>
+      <h3>Private by design</h3>
+      <p>Your journal lives on your device. No ads, no tracking, no account required. Your story is yours alone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="privacy-strip">
+  <div class="icon">🛡️</div>
+  <div class="privacy-strip-text">
+    <h2>Your data never leaves your device</h2>
+    <p>Journey &amp; Journal stores everything — your journal entries, your route, your photos, your voice notes — on your iPhone only. No data is collected, sold, or shared with third parties. Read our full <a href="terms.html">Privacy Policy</a> to see exactly what we do and don't do.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 chmays. All rights reserved.</p>
+  <nav>
+    <a href="support.html">Support</a>
+    <a href="terms.html">Privacy &amp; Terms</a>
+    <a href="mailto:support@chmays.app">support@chmays.app</a>
+  </nav>
+</footer>
+
+</body>
+</html>
